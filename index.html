@@ -3,44 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大發家 - 杜拜巧克力 Q 餅全能計算機 V3.2</title>
+    <title>大發家 - 濃起司腰果 Q 餅全能計算機</title>
     <style>
         :root {
-            --brand-green: #2d6a4f;
-            --primary-color: #4a3728;
-            --secondary-color: #d4af37;
-            --bg-color: #faf7f2;
+            --cheese-gold: #e68a00;
+            --cheese-primary: #5c3a21;
+            --cheese-bg: #fffbf0;
             --card-bg: #ffffff;
-            --text-color: #333333;
-            --highlight-bg: #fffcf4;
-            --loss-color: #b85c00;
-            --crust-color: #5c4033;
+            --text-color: #443322;
+            --highlight-bg: #fff3cd;
+            --crust-color: #965313;
+            --border-yellow: #f1c40f;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-color);
+            background-color: var(--cheese-bg);
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
+            padding: 15px;
         }
 
         .container {
             max-width: 650px;
-            width: 100%;
+            margin: 0 auto;
             background: var(--card-bg);
-            padding: 30px;
+            padding: 20px;
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            border-top: 6px solid var(--brand-green);
+            box-shadow: 0 6px 24px rgba(212, 143, 24, 0.15);
+            border-top: 8px solid var(--cheese-gold);
+            border-left: 1px solid #ffeeba;
+            border-right: 1px solid #ffeeba;
+            border-bottom: 1px solid #ffeeba;
         }
 
         .brand-name {
             text-align: center;
-            color: var(--brand-green);
-            font-size: 32px;
+            color: var(--cheese-gold);
+            font-size: 28px;
             font-weight: 800;
             letter-spacing: 2px;
             margin-bottom: 5px;
@@ -48,41 +52,41 @@
 
         h1 {
             text-align: center;
-            color: var(--primary-color);
+            color: var(--cheese-primary);
             margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 20px;
+            margin-bottom: 20px;
+            font-size: 18px;
             font-weight: 600;
         }
 
         .tip-box {
-            background-color: #f4f0ea;
-            border-left: 4px solid var(--brand-green);
+            background-color: #fff9e6;
+            border-left: 4px solid var(--cheese-gold);
             padding: 12px;
-            margin-bottom: 25px;
-            font-size: 14px;
-            color: #555;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #664d03;
             line-height: 1.5;
             border-radius: 0 8px 8px 0;
         }
 
         .recipe-banner {
-            background-color: #e8f5e9;
-            border: 1px dashed var(--brand-green);
-            color: var(--brand-green);
-            padding: 10px 14px;
+            background-color: #ffe8a1;
+            border: 1px dashed #d97706;
+            color: #78350f;
+            padding: 8px 12px;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 12px;
             margin-top: 8px;
             font-weight: bold;
         }
 
         .section-title {
-            font-size: 18px;
-            color: var(--primary-color);
+            font-size: 16px;
+            color: var(--cheese-primary);
             font-weight: bold;
-            margin: 30px 0 10px 0;
-            border-bottom: 2px solid #eee;
+            margin: 25px 0 10px 0;
+            border-bottom: 2px solid #ffe8cc;
             padding-bottom: 5px;
         }
 
@@ -90,36 +94,50 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 15px;
+            table-layout: fixed;
         }
 
         th, td {
-            padding: 10px 14px;
+            padding: 10px 8px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #fff2e0;
             vertical-align: middle;
+            word-wrap: break-word;
         }
 
         th {
-            background-color: #f5f5f5;
-            color: var(--primary-color);
+            background-color: #fff6e5;
+            color: var(--cheese-primary);
             font-weight: 600;
+            font-size: 14px;
+        }
+
+        .col-title {
+            width: 60%;
+        }
+
+        .col-input {
+            width: 40%;
+            text-align: right;
         }
 
         .form-control {
             width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #ddd;
+            padding: 8px;
+            border: 1px solid #ffd899;
             border-radius: 6px;
-            font-size: 16px;
-            box-sizing: border-box;
+            font-size: 15px;
             font-weight: bold;
-            color: #d2691e;
+            color: #d97706;
+            text-align: right;
+            background-color: #fffdfa;
         }
 
         .form-control:focus {
             outline: none;
-            border-color: var(--brand-green);
-            background-color: var(--highlight-bg);
+            border-color: var(--cheese-gold);
+            background-color: #fff9e6;
+            box-shadow: 0 0 0 3px rgba(230, 138, 0, 0.15);
         }
 
         .main-count-row {
@@ -128,23 +146,18 @@
         }
 
         .main-count-row td {
-            border-bottom: 2px solid var(--brand-green);
-            padding: 15px 14px;
+            border-bottom: 2px solid var(--cheese-gold);
+            padding: 12px 8px;
         }
 
         .total-row {
-            background-color: #fcfbfa;
+            background-color: #fffaf0;
             font-weight: bold;
         }
 
         .total-weight-display {
             font-size: 16px;
-            color: var(--primary-color);
-        }
-
-        .loss-weight-display {
-            font-size: 16px;
-            color: var(--loss-color);
+            color: var(--cheese-gold);
             font-weight: bold;
         }
 
@@ -152,116 +165,92 @@
             display: block;
             width: 100%;
             padding: 12px;
-            background-color: var(--brand-green);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 30px;
+            transition: opacity 0.2s;
+            margin-top: 25px;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
         }
 
         .btn-clear:hover {
-            background-color: #1b4332;
+            opacity: 0.9;
         }
 
         .ratio-note {
             display: block;
             font-size: 11px;
-            color: #888;
+            color: #997347;
             font-weight: normal;
             margin-top: 2px;
-        }
-
-        .loss-table th {
-            background-color: #fdf5eb;
-            color: var(--loss-color);
-        }
-
-        .loss-text {
-            color: var(--loss-color);
-            font-weight: bold;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <!-- 品牌識別 -->
     <div class="brand-name">大發家</div>
-    <h1>🍫 杜拜巧克力 Q 餅全能計算機</h1>
+    <h1>🧀 濃起司腰果 Q 餅全能計算機</h1>
 
     <div class="tip-box">
         💡 <strong>智能雙向說明：</strong><br>
-        1. <strong>算顆數</strong>：直接在下方調整「預計製作顆數」，全機材料會一起同步聯動。<br>
-        2. <strong>依單一材料反推</strong>：可在表 1 修改任意食材淨重，會自動反算出可做顆數與其他材料！
+        1. <strong>算顆數</strong>：直接調整「預計製作顆數」，材料會同步連動。<br>
+        2. <strong>反推顆數</strong>：修改任意食材重量，會自動算出可做顆數與搭配材料！
         <div class="recipe-banner">
-            🎯 開心果醬特調比例：每 100g 開心果泥 + 26g 的油 + 27g 的白巧
+            🧀 內餡比例：脆脆 30% / 醬料 70% ｜ 外皮大鍋：棉花糖 810g / 奶油 150g / 原味起司粉 80g / 超濃起司粉 40g / 鹽 10g (1090g)
         </div>
     </div>
 
+    <!-- 核心輸入：顆數 -->
     <table>
         <tr class="main-count-row">
-            <td style="width: 50%;">
+            <td class="col-title">
                 ✨ 預計製作顆數
-                <span class="ratio-note">設定：內餡 31.5g / 外皮 17.7g (總重 49.2g/顆)</span>
+                <span class="ratio-note">設定：內餡 31.5g (脆30%/醬70%) / 外皮 17.5g (總重 49.0g)</span>
             </td>
-            <td style="width: 50%;">
+            <td class="col-input">
                 <input type="number" id="target-count" class="form-control" value="10" min="0" step="0.1" oninput="handleInput('count')">
             </td>
         </tr>
     </table>
 
-    <div class="section-title">⚖️ 1. 純食材配方總額 (成品淨重)</div>
+    <!-- 表格：純食材成品淨重 -->
+    <div class="section-title">⚖️ 食材配方總額 (成品淨重)</div>
     <table>
         <thead>
             <tr>
-                <th style="width: 50%;">項目名稱</th>
-                <th style="width: 50%;">輸入或計算出的淨重 (g)</th>
+                <th class="col-title">項目名稱</th>
+                <th class="col-input">淨重 (g)</th>
             </tr>
         </thead>
         <tbody>
-            <tr style="background-color: #fafafa;"><td colspan="2" style="font-weight: bold; color: var(--primary-color);">【開心果脆脆內餡】（脆脆 35% : 果醬 65%）</td></tr>
-            <tr><td>脆脆 <span class="ratio-note">佔總內餡 35.0%</span></td><td><input type="number" id="weight-crunches" class="form-control" placeholder="0.0" oninput="handleInput('crunches')"></td></tr>
-            <tr><td>🟢 純開心果泥 <span class="ratio-note">佔總內餡 42.5%（果醬中每 100g 搭配 26g油、27g白巧）</span></td><td><input type="number" id="weight-pistachio_puree" class="form-control" placeholder="0.0" oninput="handleInput('pistachio_puree')"></td></tr>
-            <tr><td>💧 配方油 <span class="ratio-note">佔總內餡 11.0%</span></td><td><input type="number" id="weight-oil" class="form-control" placeholder="0.0" oninput="handleInput('oil')"></td></tr>
-            <tr><td>⚪ 白巧克力 <span class="ratio-note">佔總內餡 11.5%</span></td><td><input type="number" id="weight-white_choco" class="form-control" placeholder="0.0" oninput="handleInput('white_choco')"></td></tr>
+            <!-- 內餡 -->
+            <tr style="background-color: #fff3e0;"><td colspan="2" style="font-weight: bold; color: var(--cheese-primary);">【濃起司腰果 Kadayif 內餡】（單顆 31.5g｜脆 30% / 醬 70%）</td></tr>
+            <tr><td class="col-title">🌾 Kadayif (細麵)<span class="ratio-note">脆脆組 30.00% (佔內餡 30%)</span></td><td class="col-input"><input type="number" id="weight-kadayif" class="form-control" placeholder="0.0" oninput="handleInput('kadayif')"></td></tr>
+            <tr><td class="col-title">🥜 腰果<span class="ratio-note">醬料組 61.35% (100 / 163，佔內餡 42.94%)</span></td><td class="col-input"><input type="number" id="weight-cashew" class="form-control" placeholder="0.0" oninput="handleInput('cashew')"></td></tr>
+            <tr><td class="col-title">💧 配方油<span class="ratio-note">醬料組 15.95% (26 / 163，佔內餡 11.17%)</span></td><td class="col-input"><input type="number" id="weight-oil" class="form-control" placeholder="0.0" oninput="handleInput('oil')"></td></tr>
+            <tr><td class="col-title">⚪ 白巧克力<span class="ratio-note">醬料組 9.82% (16 / 163，佔內餡 6.87%)</span></td><td class="col-input"><input type="number" id="weight-white_choco" class="form-control" placeholder="0.0" oninput="handleInput('white_choco')"></td></tr>
+            <tr><td class="col-title">🧀 原味起司粉<span class="ratio-note">醬料組 9.20% (15 / 163，佔內餡 6.44%)</span></td><td class="col-input"><input type="number" id="weight-cheddar" class="form-control" placeholder="0.0" oninput="handleInput('cheddar')"></td></tr>
+            <tr><td class="col-title">🧀 濃起司粉<span class="ratio-note">醬料組 3.07% (5 / 163，佔內餡 2.15%)</span></td><td class="col-input"><input type="number" id="weight-strong_cheese" class="form-control" placeholder="0.0" oninput="handleInput('strong_cheese')"></td></tr>
+            <tr><td class="col-title">🧂 鹽<span class="ratio-note">醬料組 0.61% (1 / 163，佔內餡 0.43%)</span></td><td class="col-input"><input type="number" id="weight-salt" class="form-control" placeholder="0.0" oninput="handleInput('salt')"></td></tr>
             
-            <tr style="background-color: #fafafa;"><td colspan="2" style="font-weight: bold; color: var(--crust-color);">【雪Q餅可可外皮】</td></tr>
-            <tr><td>☁️ 棉花糖 <span class="ratio-note">單顆基準約 12.8g (配方比 810/1120)</span></td><td><input type="number" id="weight-marshmallow" class="form-control" placeholder="0.0" oninput="handleInput('marshmallow')"></td></tr>
-            <tr><td>🧈 奶油 <span class="ratio-note">單顆基準約 2.5g (配方比 160/1120)</span></td><td><input type="number" id="weight-butter" class="form-control" placeholder="0.0" oninput="handleInput('butter')"></td></tr>
-            <tr><td>🥛 奶粉 <span class="ratio-note">單顆基準約 1.0g (配方比 65/1120)</span></td><td><input type="number" id="weight-milk_powder" class="form-control" placeholder="0.0" oninput="handleInput('milk_powder')"></td></tr>
-            <tr><td>🟤 可可粉 <span class="ratio-note">單顆基準約 1.3g (配方比 85/1120)</span></td><td><input type="number" id="weight-cocoa_powder" class="form-control" placeholder="0.0" oninput="handleInput('cocoa_powder')"></td></tr>
+            <!-- 外皮 -->
+            <tr style="background-color: #fff3e0;"><td colspan="2" style="font-weight: bold; color: var(--crust-color);">【雙重鹹香起司外皮】（單顆 17.5g，範圍 17~18g）</td></tr>
+            <tr><td class="col-title">☁️ 棉花糖<span class="ratio-note">佔外皮 74.31% (810 / 1090)</span></td><td class="col-input"><input type="number" id="weight-marshmallow" class="form-control" placeholder="0.0" oninput="handleInput('marshmallow')"></td></tr>
+            <tr><td class="col-title">🧈 無鹽奶油<span class="ratio-note">佔外皮 13.76% (150 / 1090)</span></td><td class="col-input"><input type="number" id="weight-butter" class="form-control" placeholder="0.0" oninput="handleInput('butter')"></td></tr>
+            <tr><td class="col-title">🧀 原味起司粉<span class="ratio-note">佔外皮 7.34% (80 / 1090)</span></td><td class="col-input"><input type="number" id="weight-crust_cheddar" class="form-control" placeholder="0.0" oninput="handleInput('crust_cheddar')"></td></tr>
+            <tr><td class="col-title">🧀 超濃起司粉<span class="ratio-note">佔外皮 3.67% (40 / 1090)</span></td><td class="col-input"><input type="number" id="weight-crust_strong" class="form-control" placeholder="0.0" oninput="handleInput('crust_strong')"></td></tr>
+            <tr><td class="col-title">🧂 鹽<span class="ratio-note">佔外皮 0.92% (10 / 1090)</span></td><td class="col-input"><input type="number" id="weight-crust_salt" class="form-control" placeholder="0.0" oninput="handleInput('crust_salt')"></td></tr>
             
-            <tr class="total-row"><td>📋 總成品淨重 (內餡 + 外皮)</td><td><span id="total-weight-display" class="total-weight-display">0.0</span> g</td></tr>
-        </tbody>
-    </table>
-
-    <div class="section-title" style="color: var(--loss-color);">✨ 2. 建議實際備料量 (已含 3% 製作損耗)</div>
-    <table class="loss-table">
-        <thead>
-            <tr>
-                <th style="width: 50%;">項目名稱</th>
-                <th style="width: 50%;">建議秤重重量 (已乘 1.03)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="background-color: #fffdfa;"><td colspan="2" style="font-weight: bold; color: var(--primary-color);">【內餡備料】</td></tr>
-            <tr><td>脆脆 備料量</td><td><span id="loss-crunches" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>🟢 純開心果泥 備料量</td><td><span id="loss-pistachio_puree" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>💧 配方油 備料量</td><td><span id="loss-oil" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>⚪ 白巧克力 備料量</td><td><span id="loss-white_choco" class="loss-text">0.0</span> g</td></tr>
-            
-            <tr style="background-color: #fffdfa;"><td colspan="2" style="font-weight: bold; color: var(--crust-color);">【外皮備料】</td></tr>
-            <tr><td>☁️ 棉花糖 備料量</td><td><span id="loss-marshmallow" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>🧈 奶油 備料量</td><td><span id="loss-butter" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>🥛 奶粉 備料量</td><td><span id="loss-milk_powder" class="loss-text">0.0</span> g</td></tr>
-            <tr><td>🟤 可可粉 備料量</td><td><span id="loss-cocoa_powder" class="loss-text">0.0</span> g</td></tr>
-            
-            <tr style="background-color: #fff8f0; font-weight: bold;">
-                <td style="color: var(--loss-color);">🚀 實際總備料重量推估</td>
-                <td><span id="loss-total-weight-display" class="loss-weight-display">0.0</span> g</td>
+            <!-- 總重呈現 -->
+            <tr class="total-row">
+                <td class="col-title">📋 總成品淨重</td>
+                <td class="col-input"><span id="total-weight-display" class="total-weight-display">0.0</span> g</td>
             </tr>
         </tbody>
     </table>
@@ -270,34 +259,46 @@
 </div>
 
 <script>
-    const singleRecipe = {
-        crunches: 11.025,
-        pistachio_puree: 13.3824,
-        oil: 3.4794,
-        white_choco: 3.6132,
-        
-        marshmallow: 12.7982,
-        butter: 2.5286,
-        milk_powder: 1.0268,
-        cocoa_powder: 1.3429
-    };
+    // 單顆精確配方 (內餡 31.5g：脆脆 30% / 醬料 70%，外皮 17.5g)
+    const fillingWeight = 31.5;
+    const crunchRatio = 0.30;
+    const sauceRatio = 0.70;
+    const sauceBase = 100.0 + 26.0 + 16.0 + 15.0 + 5.0 + 1.0; // 163.0
 
-    const lossRate = 1.03;
+    const singleRecipe = {
+        kadayif: fillingWeight * crunchRatio,
+        cashew: fillingWeight * sauceRatio * (100.0 / sauceBase),
+        oil: fillingWeight * sauceRatio * (26.0 / sauceBase),
+        white_choco: fillingWeight * sauceRatio * (16.0 / sauceBase),
+        cheddar: fillingWeight * sauceRatio * (15.0 / sauceBase),
+        strong_cheese: fillingWeight * sauceRatio * (5.0 / sauceBase),
+        salt: fillingWeight * sauceRatio * (1.0 / sauceBase),
+        
+        marshmallow: 17.5 * (810.0 / 1090.0),
+        butter: 17.5 * (150.0 / 1090.0),
+        crust_cheddar: 17.5 * (80.0 / 1090.0),
+        crust_strong: 17.5 * (40.0 / 1090.0),
+        crust_salt: 17.5 * (10.0 / 1090.0)
+    };
 
     const inputs = {
         count: document.getElementById('target-count'),
-        crunches: document.getElementById('weight-crunches'),
-        pistachio_puree: document.getElementById('weight-pistachio_puree'),
+        kadayif: document.getElementById('weight-kadayif'),
+        cashew: document.getElementById('weight-cashew'),
         oil: document.getElementById('weight-oil'),
         white_choco: document.getElementById('weight-white_choco'),
+        cheddar: document.getElementById('weight-cheddar'),
+        strong_cheese: document.getElementById('weight-strong_cheese'),
+        salt: document.getElementById('weight-salt'),
+        
         marshmallow: document.getElementById('weight-marshmallow'),
         butter: document.getElementById('weight-butter'),
-        milk_powder: document.getElementById('weight-milk_powder'),
-        cocoa_powder: document.getElementById('weight-cocoa_powder')
+        crust_cheddar: document.getElementById('weight-crust_cheddar'),
+        crust_strong: document.getElementById('weight-crust_strong'),
+        crust_salt: document.getElementById('weight-crust_salt')
     };
 
     const totalDisplay = document.getElementById('total-weight-display');
-    const lossTotalDisplay = document.getElementById('loss-total-weight-display');
 
     let isCalculating = false;
 
@@ -324,22 +325,17 @@
             inputs.count.value = calculatedCount.toFixed(1);
         }
 
-        const singleTotalWeight = 49.2;
+        // 單顆總重 49.0g (31.5g + 17.5g)
+        const singleTotalWeight = 49.0;
 
         for (const key in singleRecipe) {
             if (key !== activeKey) {
                 inputs[key].value = (singleRecipe[key] * calculatedCount).toFixed(1);
             }
-            
-            const lossElement = document.getElementById(`loss-${key}`);
-            if (lossElement) {
-                lossElement.innerText = (singleRecipe[key] * calculatedCount * lossRate).toFixed(1);
-            }
         }
 
         const pureTotal = singleTotalWeight * calculatedCount;
         totalDisplay.innerText = pureTotal.toFixed(1);
-        lossTotalDisplay.innerText = (pureTotal * lossRate).toFixed(1);
 
         lockOthersExcept(activeKey);
         isCalculating = false;
